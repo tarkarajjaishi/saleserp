@@ -1,0 +1,38 @@
+<?php
+
+// Trusted deployment configuration. Never take scope/connection from a request.
+return [
+    'product' => 'salepro', 'scope' => 'installation', 'connection' => null,
+    'pack_path' => resource_path('localization/packs'), 'catalog_version' => '1.0.0',
+    'languages' => [
+        'en' => ['name' => 'English', 'native_name' => 'English', 'legacy' => 'en', 'direction' => 'ltr', 'aliases' => ['English', 'EN']],
+        'sq' => ['name' => 'Albanian', 'native_name' => 'Shqip', 'legacy' => 'al', 'direction' => 'ltr', 'aliases' => ['al', 'Albania']],
+        'ar' => ['name' => 'Arabic', 'native_name' => 'العربية', 'legacy' => 'ar', 'direction' => 'rtl', 'aliases' => ['Arabic']],
+        'az' => ['name' => 'Azerbaijani', 'native_name' => 'Azərbaycan dili', 'legacy' => 'az', 'direction' => 'ltr'],
+        'bg' => ['name' => 'Bulgarian', 'native_name' => 'Български', 'legacy' => 'bg', 'direction' => 'ltr'],
+        'bn' => ['name' => 'Bengali', 'native_name' => 'বাংলা', 'legacy' => 'bn', 'direction' => 'ltr', 'aliases' => ['Bangla']],
+        'de' => ['name' => 'German', 'native_name' => 'Deutsch', 'legacy' => 'de', 'direction' => 'ltr'],
+        'es' => ['name' => 'Spanish', 'native_name' => 'Español', 'legacy' => 'es', 'direction' => 'ltr'],
+        'fa' => ['name' => 'Persian', 'native_name' => 'فارسی', 'legacy' => 'fa', 'direction' => 'rtl'],
+        'fil' => ['name' => 'Filipino', 'native_name' => 'Filipino', 'legacy' => 'fil', 'direction' => 'ltr'],
+        'fr' => ['name' => 'French', 'native_name' => 'Français', 'legacy' => 'fr', 'direction' => 'ltr'],
+        'ha' => ['name' => 'Hausa', 'native_name' => 'Hausa', 'legacy' => 'ha', 'direction' => 'ltr'],
+        'hi' => ['name' => 'Hindi', 'native_name' => 'हिन्दी', 'legacy' => 'hi', 'direction' => 'ltr'],
+        'id' => ['name' => 'Indonesian', 'native_name' => 'Bahasa Indonesia', 'legacy' => 'id', 'direction' => 'ltr'],
+        'it' => ['name' => 'Italian', 'native_name' => 'Italiano', 'legacy' => 'it', 'direction' => 'ltr'],
+        'ms' => ['name' => 'Malay', 'native_name' => 'Bahasa Melayu', 'legacy' => 'ms', 'direction' => 'ltr'],
+        'my' => ['name' => 'Burmese', 'native_name' => 'မြန်မာ', 'legacy' => 'my', 'direction' => 'ltr'],
+        'ne' => ['name' => 'Nepali', 'native_name' => 'नेपाली', 'legacy' => 'ne', 'direction' => 'ltr'],
+        'nl' => ['name' => 'Dutch', 'native_name' => 'Nederlands', 'legacy' => 'nl', 'direction' => 'ltr'],
+        'pl' => ['name' => 'Polish', 'native_name' => 'Polski', 'legacy' => 'pl', 'direction' => 'ltr'],
+        'pt' => ['name' => 'Portuguese', 'native_name' => 'Português', 'legacy' => 'pt', 'direction' => 'ltr'],
+        'ru' => ['name' => 'Russian', 'native_name' => 'Русский', 'legacy' => 'ru', 'direction' => 'ltr'],
+        'sr' => ['name' => 'Serbian', 'native_name' => 'Српски', 'legacy' => 'sr', 'direction' => 'ltr'],
+        'sw' => ['name' => 'Swahili', 'native_name' => 'Kiswahili', 'legacy' => 'sw', 'direction' => 'ltr'],
+        'th' => ['name' => 'Thai', 'native_name' => 'ไทย', 'legacy' => 'th', 'direction' => 'ltr'],
+        'tr' => ['name' => 'Turkish', 'native_name' => 'Türkçe', 'legacy' => 'tr', 'direction' => 'ltr'],
+        'ur' => ['name' => 'Urdu', 'native_name' => 'اردو', 'legacy' => 'ur', 'direction' => 'rtl'],
+        'vi' => ['name' => 'Vietnamese', 'native_name' => 'Tiếng Việt', 'legacy' => 'vi', 'direction' => 'ltr'],
+        'zh' => ['name' => 'Chinese', 'native_name' => '中文', 'legacy' => 'zh', 'direction' => 'ltr', 'aliases' => ['zh_CN', 'zh-CN']],
+    ],
+];

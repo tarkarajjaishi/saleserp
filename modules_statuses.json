@@ -1,0 +1,18 @@
+{
+    "Woocommerce": true,
+    "Ecommerce": true,
+    "Middleware": false,
+    "Manufacturing": true,
+    "Restaurant": true,
+    "Project": true,
+    "Gym": false,
+    "Repair": true,
+    "Asset": true,
+    "Cheque": true,
+    "AIAssistant": true,
+    "Tailoring": false,
+    "SocialCommerce": true,
+    "ZatcaIntegrationKsa": true,
+    "IndiaGST": true,
+    "VCardNfc": true
+}

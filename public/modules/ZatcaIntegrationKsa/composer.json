@@ -1,0 +1,16 @@
+{
+    "name": "salepro/zatca-integration-ksa",
+    "description": "SalePro ZATCA integration module",
+    "type": "laravel-module",
+    "license": "proprietary",
+    "autoload": {
+        "psr-4": {
+            "Modules\\ZatcaIntegrationKsa\\": ""
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Modules\\ZatcaIntegrationKsa\\Tests\\": "Tests/"
+        }
+    }
+}

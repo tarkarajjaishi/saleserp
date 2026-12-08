@@ -1,0 +1,54 @@
+/* Bounded to Product Report, Stock Ledger and General Settings. */
+.core-ux-page .page { float: none; margin: 0; margin-inline-start: 250px; min-width: 0; transition: none; }
+.core-ux-page .page.active { margin-inline-start: 0; }
+.core-ux-page .side-navbar { inset-inline-start: 0; inset-inline-end: auto; transition-property: width, opacity; }
+.core-ux-page .side-navbar.shrink { display: none; visibility: hidden; pointer-events: none; }
+.core-ux-page .side-navbar a { overflow-wrap: anywhere; }
+.core-ux-page #toggle-btn { display: inline-flex; align-items: center; justify-content: center; line-height: 1; width: 40px; height: 40px; flex-shrink: 0; border: 1px solid var(--theme-color); border-radius: 5px; background: transparent; color: var(--theme-color); font-size: 22px; cursor: pointer; }
+.core-ux-page :focus-visible { outline: 2px solid var(--theme-color); outline-offset: 3px; }
+.core-ux-page .c2-nav-close { display: none; }
+.c2-nav-backdrop[hidden] { display: none; }
+.c2-nav-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, .35); z-index: 1000; }
+.core-ux-page .card, .core-ux-page .form-group, .core-ux-page .alert > div { min-width: 0; }
+.core-ux-page .alert, .core-ux-page label, .core-ux-page .card-header, .core-ux-page #settings-task-results { overflow-wrap: anywhere; }
+.core-ux-page .btn:not(.dropdown-toggle) { white-space: normal; }
+.core-ux-page .bootstrap-select { max-width: 100%; }
+/* WebKit can include the transparent native select's option width in page overflow.
+   Keep required controls available for native validation and native mobile mode intact. */
+.core-ux-page .bootstrap-select > select[data-live-search="true"]:not([required]):not(.mobile-device) { display: none !important; }
+.core-ux-page .bootstrap-select .dropdown-menu { max-width: 100%; min-width: 100%; }
+.core-ux-page .bootstrap-select .dropdown-menu .text { white-space: normal; overflow-wrap: anywhere; }
+.core-ux-page .product-report-filter { margin-inline: 0; }
+.core-ux-page .product-report-filter .top-fields label { position: static; display: block; margin-inline: 0; padding: 0; }
+.core-ux-page .product-report-filter .d-tc { display: block; width: 100%; }
+.core-ux-page .c2-table-scroll { max-width: 100%; overflow-x: auto; }
+.core-ux-page .product-report-results .dataTables_wrapper > .row { margin-inline: 0; }
+.core-ux-page .product-report-results .dataTables_wrapper { display: flow-root; }
+.core-ux-page .table-responsive { max-width: 100%; }
+/* A parked fixed panel can enlarge WebKit's scrollable document during resize. */
+.core-ux-page #theme-customizer:not(.show) { display: none; }
+.core-ux-page #theme-customizer { max-width: 100vw; transition: none; }
+.core-ux-page .right-sidebar:not(.open) { display: none; }
+.core-ux-page .right-sidebar.open { max-width: calc(100vw - 16px); }
+.core-ux-page [id$="-context-summary"] { overflow-wrap: anywhere; }
+/* ISO date fields and the existing English calendar keep chronological reading order in RTL. */
+.core-ux-page .daterangepicker-field, .core-ux-page .daterangepicker { direction: ltr; text-align: left; }
+html[dir="rtl"] .core-ux-page .offset-md-2 { margin-left: 0; }
+html[dir="rtl"] .core-ux-page .product-report-filter { text-align: right; }
+html[dir="rtl"] .core-ux-page .side-navbar li a i { margin-right: 0; margin-left: 15px; }
+html[dir="rtl"] .core-ux-page .side-navbar li ul li { margin-left: 0; margin-right: 20px; }
+html[dir="rtl"] .core-ux-page .mr-2 { margin-right: 0 !important; margin-left: .5rem !important; }
+html[dir="rtl"] .core-ux-page .bootstrap-select .dropdown-toggle .filter-option { text-align: right; }
+@media (max-width: 1199px) {
+    .core-ux-page .page, .core-ux-page .page.active { width: 100%; margin-inline: 0; }
+    .core-ux-page .side-navbar { z-index: 1001; width: min(280px, calc(100vw - 48px)); }
+    .core-ux-page .side-navbar.shrink { width: 0; }
+    .core-ux-page .c2-nav-close { display: block; position: absolute; inset-inline-end: 8px; top: 8px; width: 40px; height: 40px; border: 0; border-radius: 4px; background: transparent; color: inherit; font-size: 28px; cursor: pointer; }
+    .core-ux-page .side-navbar .brand-big { padding-inline: 15px 48px; text-align: start; }
+    .core-ux-page.c2-nav-open { overflow-y: hidden; }
+}
+@media (max-width: 767px) {
+    html[dir="rtl"] .core-ux-page .offset-md-2 { margin-right: 0; }
+    .core-ux-page .product-report-results .dataTables_filter input { max-width: 60vw; }
+    .core-ux-page .daterangepicker { max-width: calc(100vw - 16px); }
+}

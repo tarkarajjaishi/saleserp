@@ -1,0 +1,11 @@
+{
+    "name": "Cheque",
+    "alias": "cheque",
+    "description": "Cheque tracking and management",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\Cheque\\Providers\\ChequeServiceProvider"
+    ],
+    "files": []
+}

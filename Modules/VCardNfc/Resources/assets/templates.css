@@ -1,0 +1,36 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* VCard Public Profile Design Tokens */
+:root {
+    --vcard-primary: #1e293b; /* slate-800 */
+    --vcard-primary-strong: #0f172a; /* slate-900 */
+    --vcard-accent: #0d9488; /* teal-600 */
+    --vcard-accent-hover: #0f766e; /* teal-700 */
+    --vcard-background: #f8fafc; /* slate-50 */
+    --vcard-surface: #ffffff; /* white */
+    --vcard-text: #334155; /* slate-700 */
+    --vcard-muted: #64748b; /* slate-500 */
+    --vcard-border: #e2e8f0; /* slate-200 */
+}
+
+.dark {
+    --vcard-primary: #f8fafc;
+    --vcard-primary-strong: #ffffff;
+    --vcard-accent: #14b8a6; /* teal-500 */
+    --vcard-accent-hover: #2dd4bf; /* teal-400 */
+    --vcard-background: #0f172a; /* slate-900 */
+    --vcard-surface: #1e293b; /* slate-800 */
+    --vcard-text: #cbd5e1; /* slate-300 */
+    --vcard-muted: #94a3b8; /* slate-400 */
+    --vcard-border: #334155; /* slate-700 */
+}
+
+/* Logical alignment and resilient wrapping for translated / user content. */
+html[dir="rtl"] .text-left { text-align: right; }
+html[dir="rtl"] .text-right { text-align: left; }
+body { overflow-wrap: anywhere; }
+[dir="rtl"] .mr-2 { margin-right: 0; margin-left: .5rem; }
+[dir="rtl"] .ml-1 { margin-left: 0; margin-right: .25rem; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }

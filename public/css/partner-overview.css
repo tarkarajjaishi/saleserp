@@ -1,0 +1,33 @@
+.partner-page{max-width:1500px;margin:auto;padding-block:16px;color:#24364a}
+.partner-back{display:inline-flex;gap:8px;align-items:center;margin-block-end:16px;color:#56667b}
+.partner-page .card{border:1px solid #e1e7ef;box-shadow:none;border-radius:12px;overflow:hidden}
+.partner-page #customer-info,.partner-page #supplier-info{margin-bottom:0!important}
+.partner-page .card-header{background:#fff;border:0;padding:24px;gap:24px;flex-wrap:wrap}
+.partner-page .card-header h4{font-size:26px;letter-spacing:-.4px}
+.partner-page .card-header p{font-size:14px;line-height:1.9;color:#53647a;overflow-wrap:anywhere}
+.partner-page .text-end{text-align:end}
+.partner-section-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-block:12px 14px}
+.partner-section-heading h2{font-size:18px;margin:0;font-weight:600}
+.partner-scope{font-size:12px;color:#476478;border:1px solid #dce8ed;border-radius:20px;background:#eff7f8;padding:5px 12px}
+.partner-stats{display:grid;grid-template-columns:2fr 1fr 1fr;gap:16px;margin-bottom:28px}
+.partner-stat{border:1px solid #dfe6ef;border-radius:12px;padding:22px;background:white}
+.partner-stat>span{font-size:13px;color:#56657a}.partner-stat strong{display:block;font-size:30px;line-height:1.7;font-weight:600}
+.partner-stat small{font-size:14px;font-weight:400}.partner-stat p{font-size:12px;color:#65758b;margin:4px 0 0}
+.partner-balance{background:#f3f8ff;border-color:#d5e4f8}.partner-balance strong{color:#2456a2}
+.partner-page #lpp-tabs{flex-wrap:nowrap;overflow-x:auto;margin-top:0!important;gap:4px;border-bottom:1px solid #dfe6ef;padding-inline-start:0}
+.partner-page #lpp-tabs .nav-link{white-space:nowrap;padding:14px 18px;color:#56657a;border:0;border-bottom:3px solid transparent;background:transparent}
+.partner-page #lpp-tabs .nav-link.active{color:#2456a2;border-bottom-color:#2456a2;font-weight:600}
+.partner-filters{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;padding:20px 0 8px}
+.partner-filters>div{min-width:145px}.partner-filters .partner-search{flex:1;min-width:210px}
+.partner-filters .partner-date-filter{min-width:260px;position:relative;margin-top:10px}.partner-filters .partner-date-filter label{position:absolute;top:-8px;inset-inline-start:10px;z-index:9;margin:0;padding:0 3px;background:#fff;font-size:11px}.partner-date-filter .daterangepicker-field{cursor:pointer;min-height:45px}
+.partner-filters label{font-size:12px;font-weight:600;margin-bottom:6px}.partner-filters .form-control{min-height:42px;background:white;border-color:#d7e0eb;border-radius:7px}
+.partner-filters button{min-height:42px}.partner-hint{font-size:12px;color:#66788f;margin-bottom:18px}
+.partner-status{padding:12px 16px;margin-block:8px;border-radius:8px;background:#edf4fe;color:#244b80}.partner-status.is-error{background:#fff0ed;color:#9f3220}
+.partner-page .tab-content{background:#fff;border:1px solid #e1e7ef;border-radius:10px;padding:18px;min-height:200px}
+.partner-page table th{font-size:12px;color:#53647a;background:#f7f9fc;white-space:nowrap}.partner-page table td{font-size:13px;vertical-align:middle}
+.partner-page .dataTables_empty{padding:38px 15px!important;color:#63758d}.partner-page .dataTables_wrapper>.row{margin:0;gap:12px;align-items:center;justify-content:space-between}
+.partner-page .dt-buttons{display:flex;gap:6px}.partner-page .dt-buttons .dt-button{min-width:38px;min-height:36px;display:inline-flex;align-items:center;justify-content:center}.partner-page .dataTables_length{margin-inline-end:auto}.partner-page .table-responsive{overflow-x:auto}
+.partner-source{border:0;background:none;color:#2456a2;text-decoration:underline;cursor:pointer;padding:0;text-align:start}
+[dir=rtl] .partner-page{text-align:right}[dir=rtl] .partner-page .dataTables_wrapper{text-align:right}
+@media(max-width:700px){.partner-page{padding-inline:12px}.partner-stats{grid-template-columns:1fr 1fr;gap:10px}.partner-balance{grid-column:1/-1}.partner-stat{padding:16px}.partner-stat strong{font-size:25px}.partner-page .card-header{padding:18px;gap:12px}.partner-page .text-end{text-align:start}.partner-section-heading{align-items:flex-start;flex-direction:column;gap:8px}.partner-filters>div{flex:1;min-width:130px}.partner-filters .partner-search{flex-basis:100%}.partner-page .tab-content{padding:10px}.partner-page .dataTables_info,.partner-page .dataTables_paginate{float:none!important;text-align:center!important}}
+@media print{.partner-filters,.partner-back,.partner-hint,.partner-status{display:none!important}}

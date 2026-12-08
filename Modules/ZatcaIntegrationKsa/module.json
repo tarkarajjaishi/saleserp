@@ -1,0 +1,11 @@
+{
+    "name": "ZatcaIntegrationKsa",
+    "alias": "zatcaintegrationksa",
+    "description": "SalePro ZATCA Phase 1 and Phase 2 integration for Saudi Arabia",
+    "keywords": ["zatca", "fatoora", "ksa", "e-invoicing"],
+    "priority": -10,
+    "providers": [
+        "Modules\\ZatcaIntegrationKsa\\Providers\\ZatcaIntegrationKsaServiceProvider"
+    ],
+    "files": []
+}

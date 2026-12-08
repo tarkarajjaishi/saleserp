@@ -1,0 +1,439 @@
+/* SalePro Owner UAT — shared POS color/mode bridge (Classic, Restaurant and Fast Retail).
+   Dynamic theme tokens are sourced from the existing Theme Settings customizer.
+   Scope all visual overrides to #pos-layout; never modify sale/payment behavior. */
+#pos-layout {
+  --pos-uat-accent: var(--theme-color, #5643d2);
+  --pos-uat-canvas: #f7f7fb;
+  --pos-uat-surface: #ffffff;
+  --pos-uat-panel: #ffffff;
+  --pos-uat-control: #ffffff;
+  --pos-uat-subtle: #f7f6fc;
+  --pos-uat-ink: #1a2134;
+  --pos-uat-muted: #69718a;
+  --pos-uat-line: #dedcf1;
+  --pos-uat-hover: color-mix(in srgb, var(--pos-uat-accent) 9%, #fff);
+}
+#pos-layout[data-pos-experience="classic"] {
+  --classic-accent: var(--pos-uat-accent);
+  --classic-ink: var(--pos-uat-ink);
+  --classic-muted: var(--pos-uat-muted);
+  --classic-line: var(--pos-uat-line);
+  --classic-soft: var(--pos-uat-hover);
+}
+#pos-layout[data-pos-experience="fast_retail"] {
+  --pos-ng-accent: var(--pos-uat-accent);
+  --pos-ng-accent-strong: var(--pos-uat-accent);
+  --pos-ng-accent-soft: var(--pos-uat-hover);
+  --pos-ng-ink: var(--pos-uat-ink);
+  --pos-ng-muted: var(--pos-uat-muted);
+  --pos-ng-border: var(--pos-uat-line);
+  --pos-ng-surface: var(--pos-uat-surface);
+  --pos-ng-soft: var(--pos-uat-subtle);
+}
+/* A single-line, unobtrusive restaurant table picker. Existing click and validation stay intact. */
+#pos-layout .pos-field-table .pos-table-quick-select {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+  min-height: 40px;
+  max-width: 100%;
+  padding: 8px 13px;
+  border: 1px solid var(--pos-uat-line);
+  border-radius: 11px;
+  background: var(--pos-uat-subtle);
+  color: var(--pos-uat-ink);
+  font-weight: 600;
+  font-size: 13px;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  box-shadow: none;
+}
+#pos-layout .pos-field-table .pos-table-quick-select > span {
+  display: inline-block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+#pos-layout .pos-field-table .pos-table-quick-select:hover,
+#pos-layout .pos-field-table .pos-table-quick-select:focus-visible {
+  border-color: var(--pos-uat-accent);
+  color: var(--pos-uat-accent);
+  background: var(--pos-uat-hover);
+}
+#pos-layout .pos-field-table {min-width: 130px;}
+#pos-layout .pos-field-table .input-group.pos {min-width: 0;}
+/* Shared surface/primary treatment; also follows live custom-color updates. */
+#pos-layout[data-pos-experience="classic"],
+#pos-layout[data-pos-experience="fast_retail"] {background-color: var(--pos-uat-canvas);color: var(--pos-uat-ink);}
+#pos-layout[data-pos-experience="classic"] .pos-classic-unified-header,
+#pos-layout[data-pos-experience="classic"] .pos-cart-pane,
+#pos-layout[data-pos-experience="classic"] .pos-catalog-pane,
+#pos-layout[data-pos-experience="fast_retail"] .pos-fast-header-card,
+#pos-layout[data-pos-experience="fast_retail"] .pos-cart-pane {background-color: var(--pos-uat-surface);}
+#pos-layout[data-pos-experience="classic"] .pos-uat-checkout-actions > #main-pay-btn,
+#pos-layout[data-pos-experience="fast_retail"] .pos-fast-bottom-bar__pay,
+#pos-layout[data-pos-experience="fast_retail"] #openScannerBtn,
+#pos-layout[data-pos-experience="fast_retail"] .search-box #openScannerBtn {
+  background-color: var(--pos-uat-accent) !important;
+  border-color: var(--pos-uat-accent) !important;
+  color: #fff !important;
+}
+#pos-layout[data-pos-experience="classic"] .pos-classic-adjustment-chip,
+#pos-layout[data-pos-experience="fast_retail"] .pos-fast-adjustment-chip,
+#pos-layout[data-pos-experience="fast_retail"] .pos-product-price,
+#pos-layout[data-pos-experience="classic"] .pos-product-price {color: var(--pos-uat-accent);}
+#pos-layout[data-pos-experience="fast_retail"] .search-box {border-color: color-mix(in srgb, var(--pos-uat-accent) 55%, var(--pos-uat-surface)) !important;}
+
+/* Dark Mode: POS needs its OWN complete dark surface map. Do not recolor status badges
+   or images, and do not overwrite actual product/availability status semantics. */
+body.dark-mode #pos-layout {
+  --pos-uat-canvas: #141b2b;
+  --pos-uat-surface: #212b3e;
+  --pos-uat-panel: #263248;
+  --pos-uat-control: #2c3850;
+  --pos-uat-subtle: #29354b;
+  --pos-uat-ink: #f0f4fb;
+  --pos-uat-muted: #b8c6d8;
+  --pos-uat-line: #46546e;
+  --pos-uat-hover: color-mix(in srgb, var(--pos-uat-accent) 26%, #263248);
+  color: var(--pos-uat-ink) !important;
+  background-color: var(--pos-uat-canvas) !important;
+}
+body.dark-mode #pos-layout[data-pos-experience="classic"] .pos-classic-unified-header,
+body.dark-mode #pos-layout[data-pos-experience="classic"] .pos-cart-pane,
+body.dark-mode #pos-layout[data-pos-experience="classic"] .pos-catalog-pane,
+body.dark-mode #pos-layout[data-pos-experience="classic"] .pos-classic-checkout-panel,
+body.dark-mode #pos-layout[data-pos-experience="classic"] .totals,
+body.dark-mode #pos-layout[data-pos-experience="classic"] .pos-uat-checkout-actions,
+body.dark-mode #pos-layout[data-pos-experience="fast_retail"] .pos-fast-header-card,
+body.dark-mode #pos-layout[data-pos-experience="fast_retail"] .pos-cart-pane,
+body.dark-mode #pos-layout[data-pos-experience="fast_retail"] .pos-fast-cart-body,
+body.dark-mode #pos-layout[data-pos-experience="fast_retail"] .transaction-list,
+body.dark-mode #pos-layout[data-pos-experience="fast_retail"] .totals,
+body.dark-mode #pos-layout[data-pos-experience="fast_retail"] .pos-fast-bottom-bar,
+body.dark-mode #pos-layout[data-pos-experience="fast_retail"] .pos-fast-checkout-footer,
+body.dark-mode #pos-layout[data-pos-experience="fast_retail"] .pos-fast-cart-summary,
+body.dark-mode #pos-layout[data-pos-experience="fast_retail"] #myTable,
+body.dark-mode #pos-layout[data-pos-experience="fast_retail"] #myTable tbody,
+body.dark-mode #pos-layout[data-pos-experience="fast_retail"] #myTable tr,
+body.dark-mode #pos-layout[data-pos-experience="fast_retail"] #myTable td,
+body.dark-mode #pos-layout[data-pos-experience="classic"] #myTable,
+body.dark-mode #pos-layout[data-pos-experience="classic"] #myTable thead,
+body.dark-mode #pos-layout[data-pos-experience="classic"] #myTable tr,
+body.dark-mode #pos-layout[data-pos-experience="classic"] #myTable td,
+body.dark-mode #pos-layout[data-pos-experience="classic"] .transaction-list,
+body.dark-mode #pos-layout[data-pos-experience="classic"] .pos-classic-original-totals-hidden {
+  background: var(--pos-uat-surface) !important;
+  color: var(--pos-uat-ink) !important;
+  border-color: var(--pos-uat-line) !important;
+}
+body.dark-mode #pos-layout .pos-catalog-pane,
+body.dark-mode #pos-layout .pos-fast-more-panel,
+body.dark-mode #pos-layout .pos-classic-unified-header #pos-collapse,
+body.dark-mode #pos-layout .pos-catalog-pane .table-container.main {
+  background: var(--pos-uat-canvas) !important;
+  color: var(--pos-uat-ink) !important;
+  border-color: var(--pos-uat-line) !important;
+}
+body.dark-mode #pos-layout .pos-fast-more-panel__section,
+body.dark-mode #pos-layout .pos-fast-more-panel__field,
+body.dark-mode #pos-layout .pos-control-strip,
+body.dark-mode #pos-layout .pos-classic-adjustment-pane,
+body.dark-mode #pos-layout .pos-fast-adjustment-pane,
+body.dark-mode #pos-layout .pos-fast-inline-tools,
+body.dark-mode #pos-layout .pos-uat-checkout-actions > button:not(#main-pay-btn),
+body.dark-mode #pos-layout .pos-classic-adjustment-chip,
+body.dark-mode #pos-layout .pos-fast-adjustment-chip,
+body.dark-mode #pos-layout .pos-retail-category-nav button,
+body.dark-mode #pos-layout .pos-classic-unified-header nav.navbar,
+body.dark-mode #pos-layout .pos-fast-header-more,
+body.dark-mode #pos-layout .pos-field-table .pos-table-quick-select,
+body.dark-mode #pos-layout .form-control,
+body.dark-mode #pos-layout .bootstrap-select > .dropdown-toggle {
+  background: var(--pos-uat-control) !important;
+  color: var(--pos-uat-ink) !important;
+  border-color: var(--pos-uat-line) !important;
+}
+body.dark-mode #pos-layout .pos-catalog-pane .product-grid > div,
+body.dark-mode #pos-layout .product-grid .product-img,
+body.dark-mode #pos-layout .pos-retail-product-card,
+body.dark-mode #pos-layout #product-results-container > .pos-search-result {
+  background: var(--pos-uat-panel) !important;
+  border-color: var(--pos-uat-line) !important;
+  color: var(--pos-uat-ink) !important;
+}
+body.dark-mode #pos-layout .product-grid p,
+body.dark-mode #pos-layout .pos-product-copy p,
+body.dark-mode #pos-layout .pos-cart-product-meta,
+body.dark-mode #pos-layout .pos-classic-checkout-summary,
+body.dark-mode #pos-layout .pos-classic-total-line,
+body.dark-mode #pos-layout .pos-fast-cart-summary,
+body.dark-mode #pos-layout .pos-fast-cart-summary__total strong,
+body.dark-mode #pos-layout .pos-fast-cart-summary__subtotal strong,
+body.dark-mode #pos-layout .pos-classic-total-line strong,
+body.dark-mode #pos-layout #myTable .product-title,
+body.dark-mode #pos-layout #myTable .product-title .edit-product {
+  color: var(--pos-uat-ink) !important;
+}
+body.dark-mode #pos-layout .pos-product-code,
+body.dark-mode #pos-layout .pos-search-result-code,
+body.dark-mode #pos-layout .pos-fast-cart-summary__items,
+body.dark-mode #pos-layout .pos-fast-cart-summary__subtotal,
+body.dark-mode #pos-layout .pos-classic-subtotal-line,
+body.dark-mode #pos-layout .pos-retail-context p {
+  color: var(--pos-uat-muted) !important;
+}
+body.dark-mode #pos-layout .pos-fast-bottom-bar__pay,
+body.dark-mode #pos-layout #main-pay-btn {color: #fff !important;}
+body.dark-mode #pos-layout #product-search-input,
+body.dark-mode #pos-layout .search-box,
+body.dark-mode #pos-layout .pos-presentation-near-search {
+  background: var(--pos-uat-control) !important;
+  color: var(--pos-uat-ink) !important;
+  border-color: var(--pos-uat-line) !important;
+}
+body.dark-mode #pos-layout input::placeholder {color: #b8c6d8;opacity: .9;}
+body.dark-mode #pos-layout .pos-control-tools a:hover,
+body.dark-mode #pos-layout .pos-control-tools button:hover,
+body.dark-mode #pos-layout nav.navbar .nav-item > a:hover,
+body.dark-mode #pos-layout .pos-retail-category-nav button:hover,
+body.dark-mode #pos-layout .pos-fast-header-more:hover {
+  background: var(--pos-uat-hover) !important;
+  border-color: var(--pos-uat-accent) !important;
+}
+/* Correct the customizer's input contrast when Dark mode is active. */
+body.dark-mode #theme-customizer .form-control,
+body.dark-mode #theme-customizer .bootstrap-select .dropdown-toggle,
+body.dark-mode #theme-customizer .theme-mode-btn,
+body.dark-mode #theme-customizer .customizer-header {
+  background: #344158 !important;
+  border-color: #5b6981 !important;
+  color: #f0f4fb !important;
+}
+body.dark-mode #theme-customizer .theme-mode-btn.active {
+  border-color: var(--theme-color) !important;
+  background: #465475 !important;
+  color: #ffffff !important;
+}
+
+/* Accent-sensitive controls must follow live color changes as well as reloads. */
+#pos-layout[data-pos-experience="classic"] .pos-classic-unified-header .pos-control-tools .btn:hover,
+#pos-layout[data-pos-experience="classic"] .pos-classic-unified-header > header nav.navbar .nav-item > a:hover,
+#pos-layout[data-pos-experience="classic"] .pos-classic-adjustment-chip[aria-expanded="true"],
+#pos-layout[data-pos-experience="fast_retail"] .pos-retail-category-nav button.is-active,
+#pos-layout[data-pos-experience="fast_retail"] .pos-fast-bottom-bar__pay,
+#pos-layout[data-pos-experience="classic"] .pos-uat-checkout-actions #main-pay-btn {
+  border-color: var(--pos-uat-accent) !important;
+}
+#pos-layout[data-pos-experience="fast_retail"] .pos-retail-category-nav button.is-active {background: var(--pos-uat-accent) !important;color:#fff!important;}
+#pos-layout[data-pos-experience="classic"] .pos-classic-unified-header .pos-control-tools .btn:hover,
+#pos-layout[data-pos-experience="classic"] .pos-classic-unified-header > header nav.navbar .nav-item > a:hover {color:var(--pos-uat-accent)!important;background:var(--pos-uat-hover)!important;}
+#pos-layout[data-pos-experience="classic"] .pos-classic-adjustment-chip,
+#pos-layout[data-pos-experience="fast_retail"] .pos-fast-adjustment-chip {border-color:color-mix(in srgb, var(--pos-uat-accent) 34%, var(--pos-uat-surface));}
+
+/* Owner UAT v22: contrast and panel consistency on real Bootstrap POS controls.
+   All corrections are scoped to POS UI, no transaction/permission behavior changes. */
+#pos-layout[data-pos-experience="classic"] .pos-classic-unified-header,
+#pos-layout[data-pos-experience="fast_retail"] .pos-fast-header-card {
+  border-color: var(--pos-uat-line) !important;
+}
+/* Inputs and Bootstrap-select must use identical foreground and canvas colors. */
+body.dark-mode #pos-layout .pos-header-field .top-fields > label,
+body.dark-mode #pos-layout .pos-retail-fields .top-fields > label,
+body.dark-mode #pos-layout .pos-fast-field-caption,
+body.dark-mode #pos-layout #pos-collapse .card label,
+body.dark-mode #pos-layout #pos-collapse .text-muted,
+body.dark-mode #pos-layout .pos-fast-more-panel label {
+  background: transparent !important;
+  color: var(--pos-uat-muted) !important;
+}
+body.dark-mode #pos-layout .pos-header-field .input-group,
+body.dark-mode #pos-layout .pos-header-field .input-group.pos,
+body.dark-mode #pos-layout .pos-header-field .form-control,
+body.dark-mode #pos-layout .pos-header-field .btn-light,
+body.dark-mode #pos-layout .pos-header-field .input-group > button,
+body.dark-mode #pos-layout .pos-fast-more-panel .form-control,
+body.dark-mode #pos-layout .pos-classic-unified-header .pos-field-customer button:not(.more-options),
+body.dark-mode #pos-layout #pos-collapse .card,
+body.dark-mode #pos-layout #pos-collapse .card-body,
+body.dark-mode #pos-layout #pos-collapse .form-control,
+body.dark-mode #pos-layout #pos-collapse .bootstrap-select > .dropdown-toggle {
+  background-color: var(--pos-uat-control) !important;
+  border-color: var(--pos-uat-line) !important;
+  color: var(--pos-uat-ink) !important;
+}
+body.dark-mode #pos-layout .bootstrap-select > .dropdown-toggle .filter-option,
+body.dark-mode #pos-layout .bootstrap-select > .dropdown-toggle .filter-option-inner,
+body.dark-mode #pos-layout .bootstrap-select > .dropdown-toggle .filter-option-inner-inner,
+body.dark-mode #pos-layout .bootstrap-select:not(.disabled) > .dropdown-toggle,
+body.dark-mode #pos-layout .bootstrap-select .bs-caret,
+body.dark-mode #pos-layout #pos-collapse .btn,
+body.dark-mode #pos-layout #pos-collapse input,
+body.dark-mode #pos-layout #pos-collapse select {
+  color: var(--pos-uat-ink) !important;
+}
+body.dark-mode #pos-layout .bootstrap-select .dropdown-menu,
+body.dark-mode #pos-layout .bootstrap-select .dropdown-menu .inner,
+body.dark-mode #pos-layout .dropdown-menu,
+body.dark-mode #pos-layout .pos-fast-more-panel .dropdown-menu,
+body.dark-mode #pos-layout #pos-collapse > .collapse.show,
+body.dark-mode #pos-layout #pos-collapse > .collapsing {
+  background: var(--pos-uat-panel) !important;
+  color: var(--pos-uat-ink) !important;
+  border-color: var(--pos-uat-line) !important;
+}
+body.dark-mode #pos-layout .bootstrap-select .dropdown-menu .dropdown-item,
+body.dark-mode #pos-layout .bootstrap-select .dropdown-menu a,
+body.dark-mode #pos-layout #pos-collapse .dropdown-item {
+  color: var(--pos-uat-ink) !important;
+  background: transparent !important;
+}
+body.dark-mode #pos-layout .bootstrap-select .dropdown-menu .dropdown-item:hover,
+body.dark-mode #pos-layout .bootstrap-select .dropdown-menu .active > a,
+body.dark-mode #pos-layout .bootstrap-select .dropdown-menu .selected > a,
+body.dark-mode #pos-layout #pos-collapse .dropdown-item:hover {
+  color: var(--pos-uat-ink) !important;
+  background: var(--pos-uat-hover) !important;
+}
+body.dark-mode #pos-layout .bootstrap-select > .dropdown-toggle:disabled,
+body.dark-mode #pos-layout .bootstrap-select.disabled > .dropdown-toggle,
+body.dark-mode #pos-layout button:disabled:not(#main-pay-btn),
+body.dark-mode #pos-layout .btn.disabled:not(#main-pay-btn) {
+  opacity: .68 !important;
+  color: #d6dfeb !important;
+}
+/* Classic/restaurant More uses original collapses; keep narrow single-field cards
+   instead of an enormous full-width overlay. The consolidated More grid remains wide. */
+#pos-layout[data-pos-experience="classic"] #pos-collapse > .pos-panel.show,
+#pos-layout[data-pos-experience="classic"] #pos-collapse > .pos-panel.collapsing {
+  width: min(380px, calc(100vw - 24px));
+  max-width: 100%;
+}
+body.dark-mode #pos-layout[data-pos-experience="classic"] #pos-collapse > .pos-panel.show .card,
+body.dark-mode #pos-layout[data-pos-experience="classic"] #pos-collapse > .pos-panel.show .card-body,
+body.dark-mode #pos-layout[data-pos-experience="classic"] #pos-collapse > #moreOptions.show,
+body.dark-mode #pos-layout[data-pos-experience="classic"] #pos-collapse #moreOptions > .card {
+  background: var(--pos-uat-panel) !important;
+  color: var(--pos-uat-ink) !important;
+  border-color: var(--pos-uat-line) !important;
+}
+/* Real icons and links must not fade into navy canvas; hover/active uses live accent. */
+body.dark-mode #pos-layout .pos-classic-unified-header .pos-control-tools button,
+body.dark-mode #pos-layout .pos-classic-unified-header .pos-control-tools a,
+body.dark-mode #pos-layout .pos-classic-unified-header header .nav-menu > li > a,
+body.dark-mode #pos-layout .pos-fast-primary-icons > li > a,
+body.dark-mode #pos-layout .pos-fast-primary-icons > li > button,
+body.dark-mode #pos-layout .pos-fast-header-navigation > .dropdown > a,
+body.dark-mode #pos-layout .pos-fast-header-more,
+body.dark-mode #pos-layout .pos-control-strip .more-options {
+  color: #dce5f5 !important;
+  background: transparent !important;
+  border-color: transparent !important;
+  opacity: 1 !important;
+}
+body.dark-mode #pos-layout .pos-classic-unified-header .pos-control-tools svg,
+body.dark-mode #pos-layout .pos-classic-unified-header header .nav-menu svg,
+body.dark-mode #pos-layout .pos-fast-primary-icons svg,
+body.dark-mode #pos-layout .pos-fast-header-navigation svg,
+body.dark-mode #pos-layout .pos-fast-primary-icons i,
+body.dark-mode #pos-layout .pos-classic-unified-header header .nav-menu i {
+  color: inherit !important;
+  stroke: currentColor;
+  opacity: 1 !important;
+}
+body.dark-mode #pos-layout .pos-classic-unified-header .pos-control-tools button:hover,
+body.dark-mode #pos-layout .pos-classic-unified-header header .nav-menu > li > a:hover,
+body.dark-mode #pos-layout .pos-fast-primary-icons > li > a:hover,
+body.dark-mode #pos-layout .pos-fast-primary-icons > li > button:hover,
+body.dark-mode #pos-layout .pos-fast-header-more:hover,
+body.dark-mode #pos-layout .pos-control-strip .more-options:hover {
+  color: #fff !important;
+  background: var(--pos-uat-hover) !important;
+  border-color: var(--pos-uat-line) !important;
+}
+/* Restore readable value text for non-action utility/status labels. */
+body.dark-mode #pos-layout .pos-classic-unified-header .pos-control-strip,
+body.dark-mode #pos-layout .pos-classic-unified-header .pos-control-strip label,
+body.dark-mode #pos-layout .pos-fast-header-card .pos-control-strip,
+body.dark-mode #pos-layout .pos-fast-header-card .top-fields {
+  color: var(--pos-uat-ink) !important;
+}
+/* Stop purple-by-default card price/stock and checkout chips from overriding the
+   merchant's selected primary theme. Status colors remain status-specific. */
+#pos-layout[data-pos-experience="classic"] .pos-catalog-pane .pos-product-price,
+#pos-layout[data-pos-experience="fast_retail"] .pos-catalog-pane .pos-product-price,
+#pos-layout[data-pos-experience="classic"] .pos-classic-adjustment-chip,
+#pos-layout[data-pos-experience="fast_retail"] .pos-fast-adjustment-chip {
+  color: var(--pos-uat-accent) !important;
+}
+body.dark-mode #pos-layout[data-pos-experience="classic"] .pos-catalog-pane .product-img > img,
+body.dark-mode #pos-layout[data-pos-experience="fast_retail"] .pos-catalog-pane .product-img > img {
+  border-color: var(--pos-uat-line) !important;
+}
+body.dark-mode #pos-layout .pos-fast-cart-summary__total strong,
+body.dark-mode #pos-layout .pos-classic-checkout-summary strong,
+body.dark-mode #pos-layout .pos-classic-total-line strong,
+body.dark-mode #pos-layout .pos-fast-cart-summary__items,
+body.dark-mode #pos-layout .pos-fast-cart-summary__subtotal {
+  color: var(--pos-uat-ink) !important;
+}
+/* Maintain legible primary checkout in selected themes without changing disabled state. */
+body.dark-mode #pos-layout #main-pay-btn:not(:disabled),
+body.dark-mode #pos-layout .pos-fast-bottom-bar__pay:not(:disabled) {
+  color: var(--pos-uat-on-accent, #fff) !important;
+  opacity: 1 !important;
+}
+body.dark-mode #pos-layout #main-pay-btn:disabled,
+body.dark-mode #pos-layout .pos-fast-bottom-bar__pay:disabled {
+  color: #d8dcef !important;
+  opacity: .62 !important;
+}
+
+/* Primary action foreground is determined by the existing theme customizer; an
+   accessible dark label is required on bright merchant-selected accent colors. */
+#pos-layout[data-pos-experience="fast_retail"] .pos-retail-category-nav button.is-active,
+#pos-layout[data-pos-experience="fast_retail"] .pos-fast-bottom-bar__pay:not(:disabled),
+#pos-layout[data-pos-experience="classic"] .pos-uat-checkout-actions > #main-pay-btn:not(:disabled),
+#pos-layout[data-pos-experience="fast_retail"] .pos-fast-checkout-footer #main-pay-btn:not(:disabled) {
+  color: var(--pos-uat-on-accent, #fff) !important;
+}
+body.dark-mode #pos-layout .pos-retail-category-nav button.is-active .pos-fast-cat-count {
+  color: var(--pos-uat-on-accent, #fff) !important;
+}
+/* High-specificity bridges for legacy Classic v15/v16 header rules. */
+body.dark-mode #pos-layout[data-pos-experience="classic"] .pos-classic-unified-header .pos-header-field .bootstrap-select > .dropdown-toggle,
+body.dark-mode #pos-layout[data-pos-experience="fast_retail"] .pos-fast-header-card .pos-header-field .bootstrap-select > .dropdown-toggle {
+  background: var(--pos-uat-control) !important;
+  color: var(--pos-uat-ink) !important;
+  border-color: var(--pos-uat-line) !important;
+}
+body.dark-mode #pos-layout[data-pos-experience="classic"] .pos-classic-unified-header .pos-control-tools .btn,
+body.dark-mode #pos-layout[data-pos-experience="classic"] .pos-classic-unified-header > header nav.navbar .nav-item > a,
+body.dark-mode #pos-layout[data-pos-experience="fast_retail"] .pos-fast-header-card .pos-fast-primary-icons > li > a,
+body.dark-mode #pos-layout[data-pos-experience="fast_retail"] .pos-fast-header-card .pos-fast-primary-icons > li > button {
+  color: #dce5f5 !important;
+  background: transparent !important;
+  border-color: transparent !important;
+  opacity: 1 !important;
+}
+body.dark-mode #pos-layout[data-pos-experience="classic"] .pos-classic-unified-header .pos-control-tools .btn:hover,
+body.dark-mode #pos-layout[data-pos-experience="classic"] .pos-classic-unified-header > header nav.navbar .nav-item > a:hover,
+body.dark-mode #pos-layout[data-pos-experience="fast_retail"] .pos-fast-header-card .pos-fast-primary-icons > li > a:hover {
+  color: #fff !important;
+  background: var(--pos-uat-hover) !important;
+  border-color: var(--pos-uat-line) !important;
+}
+/* Only the built-in missing-image asset is blended into dark cards; real product
+   photos and category/brand images are never filtered. */
+body.dark-mode #pos-layout .product-grid img[src*="zummXD2dvAtI.png"],
+body.dark-mode #pos-layout .pos-cart-thumb img[src*="zummXD2dvAtI.png"],
+body.dark-mode #pos-layout .pos-search-result img[src*="zummXD2dvAtI.png"] {
+  filter: invert(1);
+  mix-blend-mode: screen;
+  background: transparent !important;
+}
